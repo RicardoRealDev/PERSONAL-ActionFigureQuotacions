@@ -1,0 +1,50 @@
+name: Publicar painel
+
+# Builda o app React (web/) com os dados mais recentes e publica no GitHub Pages.
+# Roda sozinho quando o código do painel muda e é chamado pelo agente depois de cada garimpo.
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/publicar-painel.yml"]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # pega o commit de dados que o agente acabou de fazer
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Instalar dependências
+        run: npm ci --prefix web
+      - name: Build
+        run: npm run build --prefix web
+        env:
+          VITE_GITHUB_REPO: ${{ github.repository }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,30 @@
+{
+  "name": "personal-actionfigurequotacions",
+  "version": "0.1.0",
+  "description": "Agente que garimpa action figures baratas (Shopee/AliExpress) para revenda e publica um painel no GitHub Pages",
+  "scripts": {
+    "tema": "tsx src/cli.ts tema",
+    "atualizar": "tsx src/cli.ts atualizar",
+    "demo": "DEMO=1 tsx src/cli.ts tema",
+    "painel": "npm run dev --prefix web",
+    "painel:demo": "DEMO=1 tsx src/cli.ts tema naruto, hunter x hunter, one piece && DADOS_DEMO=../.demo-data npm run dev --prefix web",
+    "typecheck": "tsc --noEmit && npm run build --prefix web"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
